@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use Who Fixes This? or its contact and deadline data, please cite it as below."
+title: "Who Fixes This? Accessibility Barriers in Philadelphia and Who Is Responsible"
+abstract: "A free, nonpartisan, bilingual tool that routes an accessibility barrier in Philadelphia to the office responsible for fixing it, lays out each escalation step with official contacts and filing deadlines, and drafts a plain-language letter in the browser."
+authors:
+  - family-names: Meyering
+    given-names: Nico
+type: software
+license: MIT
+version: 1.0.0
+date-released: "2026-12-13"
+url: "https://meyeringn.github.io/who-fixes-this/"
+repository-code: "https://github.com/meyeringn/who-fixes-this"
+keywords:
+  - disability rights
+  - accessibility
+  - ADA
+  - civic technology
+  - government accountability
+  - Philadelphia

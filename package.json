@@ -1,0 +1,11 @@
+{
+  "name": "who-fixes-this",
+  "version": "1.0.0",
+  "description": "Who Fixes This? Pick an accessibility barrier in Philadelphia and get who's responsible, how to report it, when to escalate, the filing deadlines and a plain-language letter.",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "python3 -m http.server 8080"
+  },
+  "license": "MIT"
+}
