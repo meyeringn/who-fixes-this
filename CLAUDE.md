@@ -9,7 +9,8 @@ A static, bilingual (English and Spanish) web tool. A person picks an accessibil
 ## Commands
 
 ```
-npm test                    # node --test tests/*.test.js (data rules + pure logic)
+npm test                    # tests/ and climate/tests/ (data rules + pure logic)
+node climate/scripts/build-sources.js   # after changing climate/data/resources.js
 python3 -m http.server 8080 # local preview
 node .github/a11y/axe-check.mjs   # accessibility check (install steps are in the file header)
 ```
@@ -25,6 +26,7 @@ js/i18n.js        interface text in English and Spanish
 js/app.js         DOM wiring only
 js/gc.js          GoatCounter path-only setting (shared across the portfolio)
 tests/            node --test
+climate/          the Climate Civic Action Advisor: own data file, tests and rules (read climate/AGENTS.md)
 ```
 
 ## Rules

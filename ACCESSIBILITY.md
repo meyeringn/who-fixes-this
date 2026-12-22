@@ -1,5 +1,7 @@
 # Accessibility statement
 
+The climate section has its own statement: [climate/ACCESSIBILITY.md](climate/ACCESSIBILITY.md).
+
 Who Fixes This? is built for Disabled people first. Our target is **WCAG 2.2 Level AA**.
 
 ## Target

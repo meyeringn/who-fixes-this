@@ -28,6 +28,10 @@ Who Fixes This? puts that path in one place. It's built for Disabled Philadelphi
 
 A route can be shared by link, for example `#barrier=septa-elevator&lang=es`. The link holds only the barrier and the language.
 
+### Climate and utility problems
+
+Heat, flooding, air, trees and power have their own section: the **[Climate Civic Action Advisor](https://meyeringn.github.io/who-fixes-this/climate/)** ([how it works](climate/README.md) · [sources](climate/DATA_SOURCES.md)). It was a separate repository until December 2026. It keeps its own data file and its own verified date, so a check of one section never counts as a check of the other.
+
 ## Data sources
 
 Every contact and deadline lives in [`js/data.js`](js/data.js) with its official source URL and the date it was checked. Main sources:

@@ -579,7 +579,19 @@
     ]
   };
 
-  var DATA = { VERIFIED: VERIFIED, SRC: SRC, CONTACTS: CONTACTS, DEADLINES: DEADLINES, ROUTES: ROUTES, VOTING: VOTING };
+  /* Climate and utility problems live in the climate section (climate/), which keeps its own sourced data file. */
+  var CLIMATE = {
+    title: { en: "Heat, flooding, air, trees or power", es: "Calor, inundaciones, aire, árboles o electricidad" },
+    body: {
+      en: "Use the Climate Civic Action Advisor for Philadelphia phone numbers, programs and next steps.",
+      es: "Use el Climate Civic Action Advisor para encontrar números de teléfono, programas y próximos pasos en Filadelfia."
+    },
+    links: [
+      { label: { en: "Open the climate advisor", es: "Abrir el asesor climático" }, url: "climate/" }
+    ]
+  };
+
+  var DATA = { VERIFIED: VERIFIED, SRC: SRC, CONTACTS: CONTACTS, DEADLINES: DEADLINES, ROUTES: ROUTES, VOTING: VOTING, CLIMATE: CLIMATE };
   root.WFT_DATA = DATA;
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
 })(typeof globalThis !== "undefined" ? globalThis : this);
