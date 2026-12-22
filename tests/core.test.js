@@ -76,3 +76,15 @@ test("URL hash state round-trips and ignores junk", () => {
   assert.deepEqual(C.decodeState("#barrier=septa-elevator&lang=es"), { route: "septa-elevator", lang: "es" });
   assert.deepEqual(C.decodeState("#lang=fr&x=1"), { route: null, lang: null });
 });
+
+test("the voting and climate pointers are bilingual, and local pages exist", () => {
+  const fs = require("node:fs"), path = require("node:path");
+  for (const V of [DATA.VOTING, DATA.CLIMATE]) {
+    for (const k of ["title", "body"]) assert.ok(V[k].en && V[k].es);
+    for (const l of V.links) {
+      if (/^https:/.test(l.url)) continue;
+      assert.ok(l.label.en && l.label.es);
+      assert.ok(fs.existsSync(path.join(__dirname, "..", l.url, "index.html")), l.url);
+    }
+  }
+});

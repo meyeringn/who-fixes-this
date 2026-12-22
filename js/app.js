@@ -17,7 +17,8 @@
     store: '<path d="M4 10v10h16V10M3 10l2-6h14l2 6Z"/><path d="M10 20v-5h4v5"/>',
     home: '<path d="M3 11 12 4l9 7M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
     work: '<rect x="3" y="7" width="18" height="13" rx="1"/><path d="M9 7V5h6v2M3 12h18"/>',
-    vote: '<path d="M4 20h16M6 20V10h12v10M9 6l3 3 4-5"/>'
+    vote: '<path d="M4 20h16M6 20V10h12v10M9 6l3 3 4-5"/>',
+    climate: '<circle cx="12" cy="9" r="3.5"/><path d="M12 2v1.5M5 9H3.5M20.5 9H19M7 4l1 1M17 4l-1 1M3 17c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0 3 1.5 4.5 0M3 21c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0 3 1.5 4.5 0"/>'
   };
   function icon(key, size) {
     var s = size || 32;
@@ -71,17 +72,21 @@
       b.appendChild(el("span", { className: "tile__hint", text: r.hint[state.lang] }));
       ul.appendChild(el("li", {}, [b]));
     });
-    var v = $("#voting"), V = D.VOTING;
+    var v = $("#voting");
     v.textContent = "";
-    var p = el("p", {});
-    p.innerHTML = icon("vote", 24);
-    p.appendChild(el("strong", { text: V.title[state.lang] + ". " }));
-    p.appendChild(document.createTextNode(V.body[state.lang] + " "));
-    V.links.forEach(function (l, i) {
-      if (i) p.appendChild(document.createTextNode(" · "));
-      p.appendChild(extLink(l.url, l.label));
+    [[D.VOTING, "vote"], [D.CLIMATE, "climate"]].forEach(function (pair) {
+      var V = pair[0], p = el("p", {});
+      p.innerHTML = icon(pair[1], 24);
+      p.appendChild(el("strong", { text: V.title[state.lang] + ". " }));
+      p.appendChild(document.createTextNode(V.body[state.lang] + " "));
+      V.links.forEach(function (l, i) {
+        if (i) p.appendChild(document.createTextNode(" · "));
+        /* Pages in this tool open in place and keep the language; other sites use extLink. */
+        if (/^https:/.test(l.url)) p.appendChild(extLink(l.url, l.label));
+        else p.appendChild(el("a", { href: l.url + "?lang=" + state.lang, text: l.label[state.lang] }));
+      });
+      v.appendChild(p);
     });
-    v.appendChild(p);
   }
 
   /* ---------- Route ---------- */

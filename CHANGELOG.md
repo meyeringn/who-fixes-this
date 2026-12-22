@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Bring the Climate Civic Action Advisor into this tool as `climate/`, linked from the home page. Its numbers, programs and verified date are unchanged.
+
 ## 1.0.0 (December 2026)
 
 - First release: eleven kinds of barriers, each with who's responsible, an escalation route, official contacts and filing deadlines.

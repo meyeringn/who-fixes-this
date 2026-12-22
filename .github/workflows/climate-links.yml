@@ -1,0 +1,41 @@
+name: Check climate links
+
+# Weekly, on demand, and when link-bearing files change. A broken link fails the
+# run, shows as an annotation, and (on the weekly run) opens or updates a single
+# "Broken links" issue so it's easy to see and fix.
+on:
+  schedule:
+    - cron: "41 11 * * 1"   # Mondays, 6:41 a.m. Eastern
+  workflow_dispatch:
+  push:
+    paths: ["climate/scripts/check-links.mjs", "climate/scripts/links.config.json", ".github/workflows/climate-links.yml"]
+  pull_request:
+    paths: ["climate/**"]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 22
+      - name: Check every outside link
+        id: check
+        run: node climate/scripts/check-links.mjs
+      - name: Report
+        if: always()
+        run: cat climate/link-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open or update the "Broken links" issue
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh issue list --state open --search 'in:title "Broken links"' --json number --jq '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file climate/link-report.md
+          else gh issue create --title "Broken links" --body-file climate/link-report.md; fi

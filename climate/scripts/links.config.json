@@ -1,0 +1,5 @@
+{
+  "repo": "meyeringn/who-fixes-this",
+  "files": ["index.html", "data/resources.js", "i18n.js", "engine.js", "README.md", "methodology.md"],
+  "skip": ["fonts\\.googleapis\\.com", "fonts\\.gstatic\\.com", "goatcounter\\.com", "gc\\.zgo\\.at", "creativecommons\\.org", "img\\.shields\\.io", "meyeringn\\.github\\.io"]
+}
